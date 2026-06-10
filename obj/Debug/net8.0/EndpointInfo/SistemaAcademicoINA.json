@@ -41,6 +41,141 @@
             }
           }
         }
+      },
+      "post": {
+        "tags": [
+          "Aspirantes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Aspirante"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Aspirante"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Aspirante"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Aspirante"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Aspirante"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Aspirante"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Aspirantes/{id}": {
+      "get": {
+        "tags": [
+          "Aspirantes"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Aspirante"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Aspirante"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Aspirante"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Auth/login": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponseDTO"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponseDTO"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponseDTO"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/Info": {
@@ -55,12 +190,23 @@
         }
       }
     },
-    "/WeatherForecast": {
+    "/api/Notas/finales/{anioLectivo}": {
       "get": {
         "tags": [
-          "WeatherForecast"
+          "Notas"
         ],
-        "operationId": "GetWeatherForecast",
+        "parameters": [
+          {
+            "name": "anioLectivo",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Success",
@@ -69,7 +215,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/WeatherForecast"
+                    "$ref": "#/components/schemas/ResultadoFinal"
                   }
                 }
               },
@@ -77,7 +223,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/WeatherForecast"
+                    "$ref": "#/components/schemas/ResultadoFinal"
                   }
                 }
               },
@@ -85,7 +231,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/WeatherForecast"
+                    "$ref": "#/components/schemas/ResultadoFinal"
                   }
                 }
               }
@@ -104,6 +250,10 @@
             "type": "integer",
             "format": "int32"
           },
+          "numeroExpediente": {
+            "type": "string",
+            "nullable": true
+          },
           "nombres": {
             "type": "string",
             "nullable": true
@@ -116,7 +266,67 @@
             "type": "string",
             "nullable": true
           },
-          "nie": {
+          "pasaporte": {
+            "type": "string",
+            "nullable": true
+          },
+          "nacionalidad": {
+            "type": "string",
+            "nullable": true
+          },
+          "fechaNacimiento": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "genero": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipoSangre": {
+            "type": "string",
+            "nullable": true
+          },
+          "enfermedadesCronicas": {
+            "type": "string",
+            "nullable": true
+          },
+          "alergias": {
+            "type": "string",
+            "nullable": true
+          },
+          "medicamentos": {
+            "type": "string",
+            "nullable": true
+          },
+          "discapacidad": {
+            "type": "boolean"
+          },
+          "tipoDiscapacidad": {
+            "type": "string",
+            "nullable": true
+          },
+          "direccion": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefono": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefonoFijo": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefonoEmergencia": {
+            "type": "string",
+            "nullable": true
+          },
+          "nombreContactoEmergencia": {
+            "type": "string",
+            "nullable": true
+          },
+          "parentescoEmergencia": {
             "type": "string",
             "nullable": true
           },
@@ -124,9 +334,105 @@
             "type": "string",
             "nullable": true
           },
-          "telefono": {
+          "escuelaProcedencia": {
             "type": "string",
             "nullable": true
+          },
+          "anioEstudio": {
+            "type": "string",
+            "nullable": true
+          },
+          "promedioAnterior": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "notaExamen": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "puntajeSeleccion": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "exonerado": {
+            "type": "boolean"
+          },
+          "tipoExoneracion": {
+            "type": "string",
+            "nullable": true
+          },
+          "documentoExoneracion": {
+            "type": "string",
+            "nullable": true
+          },
+          "puestoAspirante": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nivelAspira": {
+            "type": "string",
+            "nullable": true
+          },
+          "especialidadAspira": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nombrePadre": {
+            "type": "string",
+            "nullable": true
+          },
+          "duiPadre": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefonoPadre": {
+            "type": "string",
+            "nullable": true
+          },
+          "ocupacionPadre": {
+            "type": "string",
+            "nullable": true
+          },
+          "nombreMadre": {
+            "type": "string",
+            "nullable": true
+          },
+          "duiMadre": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefonoMadre": {
+            "type": "string",
+            "nullable": true
+          },
+          "ocupacionMadre": {
+            "type": "string",
+            "nullable": true
+          },
+          "nombreEncargado": {
+            "type": "string",
+            "nullable": true
+          },
+          "duiEncargado": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefonoEncargado": {
+            "type": "string",
+            "nullable": true
+          },
+          "parentescoEncargado": {
+            "type": "string",
+            "nullable": true
+          },
+          "numHermanos": {
+            "type": "integer",
+            "format": "int32"
           },
           "estadoSolicitud": {
             "type": "string",
@@ -135,29 +441,578 @@
           "fechaSolicitud": {
             "type": "string",
             "format": "date-time"
+          },
+          "observaciones": {
+            "type": "string",
+            "nullable": true
+          },
+          "fechaEntrevista": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "entrevistadoPor": {
+            "type": "string",
+            "nullable": true
+          },
+          "observacionesEntrevista": {
+            "type": "string",
+            "nullable": true
+          },
+          "fechaAprobacion": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "aprobadoPor": {
+            "type": "string",
+            "nullable": true
+          },
+          "documentosPresentados": {
+            "type": "string",
+            "nullable": true
+          },
+          "idEstudianteGenerado": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "idInscripcionGenerada": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nie": {
+            "type": "string",
+            "nullable": true
+          },
+          "carnetMenoridad": {
+            "type": "string",
+            "nullable": true
+          },
+          "notaPrimerPeriodoEscuela": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "notaSegundoPeriodoEscuela": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "promedioFinalEscuela": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "archivoNotasEscuela": {
+            "type": "string",
+            "nullable": true
+          },
+          "conductaEscuela": {
+            "type": "string",
+            "nullable": true
+          },
+          "especialidad": {
+            "$ref": "#/components/schemas/Especialidad"
           }
         },
         "additionalProperties": false
       },
-      "WeatherForecast": {
+      "Clase": {
         "type": "object",
         "properties": {
-          "date": {
-            "type": "string",
-            "format": "date"
-          },
-          "temperatureC": {
+          "idClase": {
             "type": "integer",
             "format": "int32"
           },
-          "temperatureF": {
+          "idNivel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idGrado": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idEspecialidad": {
             "type": "integer",
             "format": "int32",
-            "readOnly": true
+            "nullable": true
           },
-          "summary": {
+          "nombreClase": {
             "type": "string",
             "nullable": true
+          },
+          "seccion": {
+            "type": "string",
+            "nullable": true
+          },
+          "grupo": {
+            "type": "string",
+            "nullable": true
+          },
+          "anioLectivoActual": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "promocionAutomatica": {
+            "type": "boolean"
+          },
+          "estado": {
+            "type": "boolean"
+          },
+          "nivel": {
+            "$ref": "#/components/schemas/NivelAcademico"
+          },
+          "grado": {
+            "$ref": "#/components/schemas/Grado"
+          },
+          "especialidad": {
+            "$ref": "#/components/schemas/Especialidad"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Especialidad": {
+        "type": "object",
+        "properties": {
+          "idEspecialidad": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nombreEspecialidad": {
+            "type": "string",
+            "nullable": true
+          },
+          "descripcion": {
+            "type": "string",
+            "nullable": true
+          },
+          "duracionAnios": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "estado": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Estudiante": {
+        "type": "object",
+        "properties": {
+          "idEstudiante": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nombres": {
+            "type": "string",
+            "nullable": true
+          },
+          "apellidos": {
+            "type": "string",
+            "nullable": true
+          },
+          "codigoEstudiante": {
+            "type": "string",
+            "nullable": true
+          },
+          "dui": {
+            "type": "string",
+            "nullable": true
+          },
+          "pasaporte": {
+            "type": "string",
+            "nullable": true
+          },
+          "nacionalidad": {
+            "type": "string",
+            "nullable": true
+          },
+          "fechaNacimiento": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "genero": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipoSangre": {
+            "type": "string",
+            "nullable": true
+          },
+          "enfermedadesCronicas": {
+            "type": "string",
+            "nullable": true
+          },
+          "alergias": {
+            "type": "string",
+            "nullable": true
+          },
+          "medicamentos": {
+            "type": "string",
+            "nullable": true
+          },
+          "discapacidad": {
+            "type": "boolean"
+          },
+          "tipoDiscapacidad": {
+            "type": "string",
+            "nullable": true
+          },
+          "direccion": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefonoFijo": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefonoMovil": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefonoEmergencia": {
+            "type": "string",
+            "nullable": true
+          },
+          "nombreContactoEmergencia": {
+            "type": "string",
+            "nullable": true
+          },
+          "parentescoEmergencia": {
+            "type": "string",
+            "nullable": true
+          },
+          "correoEstudiante": {
+            "type": "string",
+            "nullable": true
+          },
+          "idClase": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "anoIngreso": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "fechaMatricula": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "nombrePadre": {
+            "type": "string",
+            "nullable": true
+          },
+          "duiPadre": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefonoPadre": {
+            "type": "string",
+            "nullable": true
+          },
+          "ocupacionPadre": {
+            "type": "string",
+            "nullable": true
+          },
+          "nombreMadre": {
+            "type": "string",
+            "nullable": true
+          },
+          "duiMadre": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefonoMadre": {
+            "type": "string",
+            "nullable": true
+          },
+          "ocupacionMadre": {
+            "type": "string",
+            "nullable": true
+          },
+          "nombreEncargado": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefonoEncargado": {
+            "type": "string",
+            "nullable": true
+          },
+          "parentescoEncargado": {
+            "type": "string",
+            "nullable": true
+          },
+          "contraseña": {
+            "type": "string",
+            "nullable": true
+          },
+          "estado": {
+            "type": "boolean"
+          },
+          "graduado": {
+            "type": "boolean"
+          },
+          "fechaGraduacion": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "idRol": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "idAspiranteOrigen": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nie": {
+            "type": "string",
+            "nullable": true
+          },
+          "carnetMenoridad": {
+            "type": "string",
+            "nullable": true
+          },
+          "clase": {
+            "$ref": "#/components/schemas/Clase"
+          },
+          "rol": {
+            "$ref": "#/components/schemas/Rol"
+          },
+          "aspiranteOrigen": {
+            "$ref": "#/components/schemas/Aspirante"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Grado": {
+        "type": "object",
+        "properties": {
+          "idGrados": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idNivel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "numeroGrado": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nombreGrado": {
+            "type": "string",
+            "nullable": true
+          },
+          "orden": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "estado": {
+            "type": "boolean"
+          },
+          "nivel": {
+            "$ref": "#/components/schemas/NivelAcademico"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LoginDTO": {
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "nullable": true
+          },
+          "contrasena": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LoginResponseDTO": {
+        "type": "object",
+        "properties": {
+          "idUsuario": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nombres": {
+            "type": "string",
+            "nullable": true
+          },
+          "apellidos": {
+            "type": "string",
+            "nullable": true
+          },
+          "codigo": {
+            "type": "string",
+            "nullable": true
+          },
+          "rol": {
+            "type": "string",
+            "nullable": true
+          },
+          "token": {
+            "type": "string",
+            "nullable": true
+          },
+          "expiracion": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Materia": {
+        "type": "object",
+        "properties": {
+          "idMateria": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nombreMateria": {
+            "type": "string",
+            "nullable": true
+          },
+          "codigoMateria": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipoMateria": {
+            "type": "string",
+            "nullable": true
+          },
+          "escalaMaxima": {
+            "type": "number",
+            "format": "double"
+          },
+          "escalaMinima": {
+            "type": "number",
+            "format": "double"
+          },
+          "notaMinima": {
+            "type": "number",
+            "format": "double"
+          },
+          "decimalesPermitidos": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idEspecialidad": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "estado": {
+            "type": "boolean"
+          },
+          "especialidad": {
+            "$ref": "#/components/schemas/Especialidad"
+          }
+        },
+        "additionalProperties": false
+      },
+      "NivelAcademico": {
+        "type": "object",
+        "properties": {
+          "idNiveles": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nombreNivel": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipoMedia": {
+            "type": "string",
+            "nullable": true
+          },
+          "duracionAnios": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "descripcion": {
+            "type": "string",
+            "nullable": true
+          },
+          "estado": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ResultadoFinal": {
+        "type": "object",
+        "properties": {
+          "idResultadoFinal": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idEstudiante": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idMateria": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idClase": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "anioLectivo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "notaFinal": {
+            "type": "number",
+            "format": "double"
+          },
+          "estadoMateria": {
+            "type": "string",
+            "nullable": true
+          },
+          "estudiante": {
+            "$ref": "#/components/schemas/Estudiante"
+          },
+          "materia": {
+            "$ref": "#/components/schemas/Materia"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Rol": {
+        "type": "object",
+        "properties": {
+          "idRol": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nombreRol": {
+            "type": "string",
+            "nullable": true
+          },
+          "descripcion": {
+            "type": "string",
+            "nullable": true
+          },
+          "nivelAcceso": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "estado": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false

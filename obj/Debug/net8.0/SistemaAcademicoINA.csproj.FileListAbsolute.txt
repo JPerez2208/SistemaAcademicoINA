@@ -6,8 +6,11 @@ C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\bin\Debug\net8.0\SistemaAcad
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\bin\Debug\net8.0\SistemaAcademicoINA.runtimeconfig.json
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\bin\Debug\net8.0\SistemaAcademicoINA.dll
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\bin\Debug\net8.0\SistemaAcademicoINA.pdb
+C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\bin\Debug\net8.0\BCrypt.Net-Next.dll
+C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\bin\Debug\net8.0\DinkToPdf.dll
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\bin\Debug\net8.0\Humanizer.dll
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\bin\Debug\net8.0\Microsoft.AspNetCore.OpenApi.dll
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\bin\Debug\net8.0\Microsoft.CodeAnalysis.dll
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.dll
@@ -98,6 +101,7 @@ C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\SistemaAcad
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\SistemaAcademicoINA.csproj.CoreCompileInputs.cache
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\SistemaAcademicoINA.MvcApplicationPartsAssemblyInfo.cs
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\SistemaAcademicoINA.MvcApplicationPartsAssemblyInfo.cache
+C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\SistemaAcademicoINA.sourcelink.json
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\rjimswa.dswa.cache.json
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
@@ -107,10 +111,10 @@ C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\staticwebas
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\staticwebassets.development.json
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\staticwebassets.build.endpoints.json
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\swae.build.ex.cache
-C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\SistemaA.D354EB77.Up2Date
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\SistemaAcademicoINA.dll
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\refint\SistemaAcademicoINA.dll
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\SistemaAcademicoINA.pdb
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\SistemaAcademicoINA.genruntimeconfig.cache
 C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\ref\SistemaAcademicoINA.dll
+C:\Projects\SistemaAcademicoINA\SistemaAcademicoINA\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
