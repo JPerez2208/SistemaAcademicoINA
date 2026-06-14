@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SistemaAcademicoINA")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e2e5eb3d298ef72f76972479f34d460bfc6ddfc2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+efa0c874af7b81904eed47715ee69b307424d76c")]
 [assembly: System.Reflection.AssemblyProductAttribute("SistemaAcademicoINA")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SistemaAcademicoINA")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
