@@ -8,12 +8,10 @@ using SistemaAcademicoINA.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Configurar conexión a MySQL
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
 
-// Configurar JWT
 var jwtKey = builder.Configuration["Jwt:Key"] ?? "MiClaveSecretaINA2026";
 var key = Encoding.ASCII.GetBytes(jwtKey);
 
@@ -41,7 +39,6 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", policy =>
@@ -52,8 +49,9 @@ builder.Services.AddCors(options =>
     });
 });
 
-// Servicios
 builder.Services.AddScoped<JwtHelper>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<AuditoriaHelper>();
 
 var app = builder.Build();
 
@@ -66,6 +64,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseStaticFiles();
+
 app.UseCors("AllowAll");
 app.UseAuthentication();
 app.UseAuthorization();
